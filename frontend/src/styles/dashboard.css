@@ -1,0 +1,864 @@
+
+/* Dashboard analytics layout */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+  margin-bottom: 28px;
+}
+
+/* Analytics cards */
+
+.analytics-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.analytics-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+}
+
+/* Card header */
+
+.analytics-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.analytics-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.department-icon {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.analytics-card-header h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.analytics-card-header p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Department chart */
+
+.department-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.department-chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.department-chart-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.department-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  overflow-wrap: anywhere;
+}
+
+.department-count {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.department-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.department-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transform-origin: left;
+  animation: department-bar-grow 0.8s ease both;
+  transition: width 0.4s ease;
+}
+
+@keyframes department-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Analytics footer */
+
+.analytics-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.analytics-card-footer strong {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+/* Empty chart state */
+
+.chart-empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.chart-empty-state h4 {
+  font-size: 15px;
+  color: #334155;
+}
+
+.chart-empty-state p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Responsive analytics */
+
+@media (max-width: 1100px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-grid {
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .analytics-card {
+    padding: 18px;
+  }
+
+  .analytics-card-header {
+    gap: 12px;
+  }
+
+  .analytics-card-header h3 {
+    font-size: 15px;
+  }
+
+  .analytics-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .department-chart {
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .analytics-card,
+  .department-progress-fill {
+    animation: none;
+    transition: none;
+  }
+
+  .analytics-card:hover {
+    transform: none;
+  }
+}
+
+
+/* Academic year distribution */
+
+.academic-year-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.academic-year-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 30px 8px 8px;
+}
+
+.year-chart-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.year-bar-area {
+  width: 100%;
+  height: 190px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid #e2e8f0;
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    #f1f5f9 calc(25% - 1px),
+    #f1f5f9 25%
+  );
+}
+
+.year-bar {
+  position: relative;
+  width: 65%;
+  max-width: 54px;
+  min-height: 3px;
+  border-radius: 8px 8px 2px 2px;
+  transform-origin: bottom;
+  animation: year-bar-grow 0.8s ease both;
+  transition:
+    height 0.4s ease,
+    filter 0.2s ease;
+}
+
+.year-bar:hover {
+  filter: brightness(1.1);
+}
+
+.year-bar-value {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.year-chart-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@keyframes year-bar-grow {
+  from {
+    transform: scaleY(0);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive academic year chart */
+
+@media (max-width: 600px) {
+  .academic-year-chart {
+    gap: 10px;
+    padding: 26px 0 6px;
+  }
+
+  .year-bar-area {
+    height: 160px;
+  }
+
+  .year-chart-label {
+    font-size: 11px;
+  }
+
+  .year-bar-value {
+    font-size: 12px;
+  }
+
+  .year-bar {
+    width: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-bar {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* Recent registrations */
+
+.recent-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.recent-registrations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.recent-header-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.recent-header-title h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.recent-header-title p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* View all button */
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.view-all-link:hover {
+  background: #2563eb;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Student list */
+
+.recent-student-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  border-radius: 8px;
+  animation: recent-student-appear 0.4s ease both;
+  transition: background-color 0.2s ease;
+}
+
+.recent-student-row:last-child {
+  border-bottom: none;
+}
+
+.recent-student-row:hover {
+  background: #f8fafc;
+}
+
+.recent-student-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.recent-student-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.recent-student-info {
+  min-width: 0;
+}
+
+.recent-student-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.recent-student-info p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Student registration metadata */
+
+.recent-student-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.recent-year-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.recent-student-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.recent-student-date svg {
+  flex-shrink: 0;
+}
+
+/* Footer */
+
+.recent-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recent-footer-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.recent-register-btn {
+  margin-top: 8px;
+}
+
+/* Registration animation */
+
+@keyframes recent-student-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive recent registrations */
+
+@media (max-width: 600px) {
+  .recent-registrations-header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .recent-header-title h3 {
+    font-size: 15px;
+  }
+
+  .recent-header-title {
+    gap: 12px;
+  }
+
+  .view-all-link {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .recent-student-row {
+    flex-wrap: wrap;
+    padding: 16px 4px;
+    gap: 12px;
+  }
+
+  .recent-student-identity {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .recent-student-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .recent-student-meta {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: 52px;
+    gap: 10px;
+  }
+
+  .recent-registrations .analytics-card-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recent-student-row,
+  .view-all-link {
+    animation: none;
+    transition: none;
+  }
+
+  .view-all-link:hover {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   Dashboard visual enhancements
+   ========================================= */
+
+.dashboard {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 24px;
+  animation: dashboard-appear 0.45s ease both;
+}
+
+.dashboard .section-heading {
+  margin-bottom: 28px;
+}
+
+.dashboard .section-heading h2 {
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.dashboard .section-heading p {
+  line-height: 1.6;
+}
+
+/* Enhanced KPI cards */
+
+.dashboard .stats-grid {
+  gap: 24px;
+}
+
+.dashboard .stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8fafc 100%
+  );
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  animation: dashboard-card-appear 0.5s ease both;
+}
+
+.dashboard .stat-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.dashboard .stat-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.dashboard .stat-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.dashboard .stat-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.dashboard .stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.dashboard .stat-icon {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.dashboard .stat-card:hover .stat-icon {
+  transform: scale(1.08);
+}
+
+.dashboard .stat-content {
+  min-width: 0;
+}
+
+.dashboard .stat-content p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dashboard .stat-content h2 {
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.8px;
+}
+
+/* Analytics card alignment */
+
+.dashboard .analytics-grid {
+  align-items: stretch;
+  gap: 24px;
+}
+
+.dashboard .analytics-grid > .analytics-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard .analytics-card-header {
+  min-height: 72px;
+}
+
+.dashboard .department-chart {
+  flex: 1;
+  justify-content: center;
+}
+
+.dashboard .academic-year-chart {
+  flex: 1;
+  align-content: center;
+}
+
+.dashboard .analytics-grid .analytics-card-footer {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.dashboard .department-chart,
+.dashboard .academic-year-chart {
+  margin-bottom: 24px;
+}
+
+.dashboard .analytics-grid .chart-empty-state {
+  flex: 1;
+}
+
+/* Recent registration improvements */
+
+.dashboard .recent-registrations {
+  margin-top: 4px;
+}
+
+.dashboard .recent-student-row {
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard .recent-student-row:hover {
+  background: #f8fafc;
+}
+
+/* Keyboard accessibility */
+
+.dashboard a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+/* Dashboard animations */
+
+@keyframes dashboard-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dashboard-card-appear {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+  .dashboard .stats-grid,
+  .dashboard .analytics-grid {
+    gap: 18px;
+  }
+
+  .dashboard .stat-content h2 {
+    font-size: 27px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding-bottom: 16px;
+  }
+
+  .dashboard .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .dashboard .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .dashboard .section-heading p {
+    font-size: 13px;
+  }
+
+  .dashboard .stats-grid,
+  .dashboard .analytics-grid {
+    gap: 14px;
+  }
+
+  .dashboard .stat-card {
+    min-height: 100px;
+  }
+
+  .dashboard .stat-content h2 {
+    font-size: 25px;
+  }
+
+  .dashboard .analytics-card-header {
+    min-height: auto;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+  .dashboard .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard .stat-card {
+    padding: 18px;
+  }
+
+  .dashboard .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard,
+  .dashboard .stat-card,
+  .dashboard .stat-icon,
+  .dashboard .recent-student-row {
+    animation: none;
+    transition: none;
+  }
+
+  .dashboard .stat-card:hover,
+  .dashboard .stat-card:hover .stat-icon {
+    transform: none;
+  }
+}

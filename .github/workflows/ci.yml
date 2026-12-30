@@ -1,0 +1,53 @@
+name: Full-stack checks
+on:
+  push:
+  pull_request:
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-root
+          MYSQL_ROOT_HOST: "%"
+          MYSQL_DATABASE: student_management_fullstack
+          MYSQL_USER: student_app
+          MYSQL_PASSWORD: ci-only-app
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: student_management_fullstack
+      DB_USER: student_app
+      DB_PASSWORD: ci-only-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint && npm test && npm run build
+        working-directory: frontend
+      - run: npm ci
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
+      - name: Initialize MySQL using temporary CI admin account
+        run: node utils/initCiDatabase.js
+        working-directory: backend
+        env:
+          CI_DB_ROOT_PASSWORD: ci-only-root
+      - run: npm run test:integration
+        working-directory: backend

@@ -1,0 +1,96 @@
+
+.not-found-page {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.not-found-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
+  animation: not-found-appear 0.4s ease;
+}
+
+.not-found-icon {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dbeafe;
+  color: #2563eb;
+  border-radius: 50%;
+}
+
+.not-found-code {
+  font-size: clamp(64px, 10vw, 100px);
+  font-weight: 800;
+  line-height: 1;
+  color: #2563eb;
+  letter-spacing: -4px;
+}
+
+.not-found-card h2 {
+  font-size: 26px;
+  color: #0f172a;
+}
+
+.not-found-card p {
+  max-width: 360px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.not-found-card .btn-primary {
+  margin-top: 10px;
+}
+
+@keyframes not-found-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .not-found-page {
+    padding: 8px;
+    min-height: 60vh;
+  }
+
+  .not-found-card {
+    padding: 32px 20px;
+  }
+
+  .not-found-card h2 {
+    font-size: 22px;
+  }
+
+  .not-found-card .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-card {
+    animation: none;
+  }
+}

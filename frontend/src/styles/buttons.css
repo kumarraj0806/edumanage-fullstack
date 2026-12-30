@@ -1,0 +1,342 @@
+
+/* ========================================
+   SHARED BUTTON STYLING
+======================================== */
+
+.app .btn-primary,
+.app .btn-secondary,
+.app .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+
+  border-radius: var(--radius-md);
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-fast)
+      var(--ease-smooth),
+    box-shadow var(--transition-normal);
+}
+
+.app .btn-primary svg,
+.app .btn-secondary svg,
+.app .btn-danger svg {
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   PRIMARY BUTTONS
+======================================== */
+
+.app .btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary-light),
+    var(--primary)
+  );
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 3px 8px rgba(37, 99, 235, 0.12);
+}
+
+
+/* ========================================
+   SECONDARY BUTTONS
+======================================== */
+
+.app .btn-secondary {
+  background: var(--surface);
+  color: var(--text-secondary);
+
+  border: 1px solid var(--border-strong);
+
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ========================================
+   DANGER BUTTONS
+======================================== */
+
+.app .btn-danger {
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    var(--danger)
+  );
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 3px 8px rgba(220, 38, 38, 0.12);
+}
+
+
+/* ========================================
+   TABLE ACTION BUTTONS
+======================================== */
+
+.app .action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-md);
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-fast),
+    box-shadow var(--transition-normal);
+}
+
+.app .edit-btn {
+  background: #eff6ff;
+  color: var(--primary);
+
+  border: 1px solid #bfdbfe;
+}
+
+.app .delete-btn {
+  background: #fef2f2;
+  color: var(--danger);
+
+  border: 1px solid #fecaca;
+}
+
+
+/* ========================================
+   CLEAR FILTERS BUTTON
+======================================== */
+
+.app .clear-filters-btn {
+  border-radius: var(--radius-md);
+
+  transition:
+    background var(--transition-normal),
+    color var(--transition-normal),
+    border-color var(--transition-normal),
+    transform var(--transition-fast),
+    opacity var(--transition-normal);
+}
+
+
+/* ========================================
+   DESKTOP HOVER EFFECTS
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .app .btn-primary:not(:disabled):hover {
+    background: linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-dark)
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-primary);
+  }
+
+  .app .btn-secondary:not(:disabled):hover {
+    background: #eff6ff;
+    color: var(--primary);
+
+    border-color: #93c5fd;
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-sm);
+  }
+
+  .app .btn-danger:not(:disabled):hover {
+    background: linear-gradient(
+      135deg,
+      var(--danger),
+      var(--danger-dark)
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-danger);
+  }
+
+  .app .edit-btn:not(:disabled):hover {
+    background: var(--primary);
+    color: #ffffff;
+
+    border-color: var(--primary);
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-primary);
+  }
+
+  .app .delete-btn:not(:disabled):hover {
+    background: var(--danger);
+    color: #ffffff;
+
+    border-color: var(--danger);
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-danger);
+  }
+
+  .app .clear-filters-btn:not(:disabled):hover {
+    background: #eff6ff;
+    color: var(--primary);
+
+    border-color: #bfdbfe;
+
+    transform: translateY(-1px);
+  }
+}
+
+
+/* ========================================
+   CLICK AND PRESS ANIMATIONS
+======================================== */
+
+.app .btn-primary:not(:disabled):active,
+.app .btn-secondary:not(:disabled):active,
+.app .btn-danger:not(:disabled):active,
+.app .action-btn:not(:disabled):active,
+.app .clear-filters-btn:not(:disabled):active {
+  transform: scale(0.96);
+
+  box-shadow: none;
+}
+
+
+/* ========================================
+   DISABLED BUTTON STATES
+======================================== */
+
+.app .btn-primary:disabled,
+.app .btn-secondary:disabled,
+.app .btn-danger:disabled,
+.app .action-btn:disabled,
+.app .clear-filters-btn:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.app .btn-primary:focus-visible,
+.app .btn-secondary:focus-visible,
+.app .edit-btn:focus-visible,
+.app .clear-filters-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.app .btn-danger:focus-visible,
+.app .delete-btn:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   TOUCH DEVICE SUPPORT
+======================================== */
+
+@media (hover: none), (pointer: coarse) {
+  .app .btn-primary:hover,
+  .app .btn-secondary:hover,
+  .app .btn-danger:hover,
+  .app .action-btn:hover,
+  .app .clear-filters-btn:hover {
+    transform: none;
+  }
+
+  .app .action-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+  .app .btn-primary,
+  .app .btn-secondary,
+  .app .btn-danger {
+    min-height: 46px;
+
+    font-size: 13px;
+  }
+
+  .app .action-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .app .btn-primary,
+  .app .btn-secondary,
+  .app .btn-danger,
+  .app .action-btn,
+  .app .clear-filters-btn {
+    transition: none;
+    animation: none;
+  }
+
+  .app .btn-primary:not(:disabled):hover,
+  .app .btn-secondary:not(:disabled):hover,
+  .app .btn-danger:not(:disabled):hover,
+  .app .action-btn:not(:disabled):hover,
+  .app .clear-filters-btn:not(:disabled):hover,
+  .app .btn-primary:not(:disabled):active,
+  .app .btn-secondary:not(:disabled):active,
+  .app .btn-danger:not(:disabled):active,
+  .app .action-btn:not(:disabled):active,
+  .app .clear-filters-btn:not(:disabled):active {
+    transform: none;
+  }
+}

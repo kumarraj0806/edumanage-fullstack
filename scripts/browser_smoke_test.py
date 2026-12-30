@@ -1,0 +1,72 @@
+# Optional: from project root, with Playwright and Chromium installed and a seeded, isolated demo database running.
+# This test creates and deletes only the synthetic BROWSER707 record. Do not use on institutional data.
+import os, json, urllib.request
+from playwright.sync_api import sync_playwright, expect
+BASE = os.environ.get("EDUMANAGE_URL", "http://127.0.0.1:5000")
+def call(path, data=None, method=None):
+    payload = None if data is None else json.dumps(data).encode()
+    req = urllib.request.Request(BASE + path, data=payload, method=method, headers={"Content-Type": "application/json"} if payload else {})
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        return json.load(resp)
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.environ.get("BROWSER_EXECUTABLE"), headless=True)
+    page = browser.new_page(viewport={"width":1440,"height":1000}, device_scale_factor=1)
+    errors=[]
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(BASE, wait_until="networkidle")
+    expect(page.get_by_role("heading",name="Dashboard Overview")).to_be_visible()
+    page.screenshot(path="docs/screenshots/01-dashboard.png", full_page=True, animations="disabled")
+    page.get_by_role("link",name="Register Student").click()
+    expect(page.get_by_role("heading",name="Register Student",exact=True,level=2)).to_be_visible()
+    page.screenshot(path="docs/screenshots/02-register-student.png", full_page=True, animations="disabled")
+    form = page.locator(".student-form")
+    form.get_by_role("button",name="Register Student",exact=True).click()
+    expect(page.get_by_text("Full name is required.")).to_be_visible()
+    data = {"fullName":"Browser Demo","email":"browser.demo@example.invalid","phone":"9000000007","dateOfBirth":"2005-03-12","address":"Synthetic browser test","rollNumber":"BROWSER707"}
+    for key,value in data.items(): page.locator("#"+key).fill(value)
+    for key,value in {"gender":"Other","department":"CSE (AI & ML)","academicYear":"3","section":"A"}.items(): page.locator("#"+key).select_option(value)
+    form.get_by_role("button",name="Register Student",exact=True).click()
+    expect(page.get_by_text("Student Registered",exact=True)).to_be_visible(timeout=10000)
+    page.get_by_role("link",name="Students",exact=True).click()
+    expect(page.get_by_text("Browser Demo",exact=True)).to_be_visible()
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_text("Browser Demo",exact=True)).to_be_visible()
+    page.screenshot(path="docs/screenshots/03-student-records.png", full_page=True, animations="disabled")
+    page.get_by_role("textbox",name="Search students").fill("Browser Demo")
+    expect(page.locator("tbody tr")).to_have_count(1)
+    expect(page.get_by_text("Browser Demo",exact=True)).to_be_visible()
+    page.locator("#filter-department").select_option("ECE")
+    expect(page.get_by_text("No matching students found")).to_be_visible()
+    page.locator("#filter-department").select_option("CSE (AI & ML)")
+    expect(page.locator("tbody tr")).to_have_count(1)
+    page.screenshot(path="docs/screenshots/04-search-filter.png", full_page=True, animations="disabled")
+    page.get_by_role("button",name="Edit Browser Demo").click()
+    expect(page.get_by_role("heading",name="Edit Student")).to_be_visible()
+    page.locator("#fullName").fill("Browser Updated")
+    page.locator("#academicYear").select_option("4")
+    page.screenshot(path="docs/screenshots/05-edit-student.png", full_page=True, animations="disabled")
+    page.get_by_role("button",name="Save Changes").click()
+    expect(page.get_by_text("Student Updated",exact=True)).to_be_visible(timeout=10000)
+    page.get_by_role("textbox",name="Search students").fill("Browser Updated")
+    expect(page.get_by_text("Browser Updated",exact=True)).to_be_visible()
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_text("Browser Updated",exact=True)).to_be_visible()
+    page.get_by_role("button",name="Delete Browser Updated").click()
+    expect(page.get_by_role("heading",name="Delete Student",exact=True)).to_be_visible()
+    page.screenshot(path="docs/screenshots/06-delete-confirmation.png", full_page=True, animations="disabled")
+    page.get_by_role("button",name="Delete Student",exact=True).click()
+    expect(page.get_by_text("Student Deleted",exact=True)).to_be_visible(timeout=10000)
+    expect(page.get_by_text("Browser Updated",exact=True)).to_have_count(0)
+    page.reload(wait_until="networkidle")
+    expect(page.get_by_text("Browser Updated",exact=True)).to_have_count(0)
+    assert not call("/api/students?search=BROWSER707")["count"]
+    mobile = browser.new_page(viewport={"width":390,"height":844}, device_scale_factor=1, is_mobile=True, has_touch=True)
+    mobile.goto(BASE, wait_until="networkidle")
+    expect(mobile.get_by_role("heading",name="Dashboard Overview")).to_be_visible()
+    mobile.screenshot(path="docs/screenshots/07-mobile-dashboard.png", full_page=True, animations="disabled")
+    # Confirm the page itself does not overflow its viewport.
+    assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Mobile horizontal overflow"
+    print("PASS: Browser form validation, create, reload persistence, server search and filters, update, delete, and mobile layout.")
+    print("Browser JS errors:", errors)
+    assert not errors, errors
+    browser.close()

@@ -1,0 +1,690 @@
+
+/* ========================================
+   GLOBAL RESPONSIVE LAYOUT
+======================================== */
+
+.app {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.app .main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app .content-area {
+  width: 100%;
+  min-width: 0;
+
+  max-width: 1800px;
+  margin-inline: auto;
+
+  padding: clamp(16px, 2.5vw, 32px);
+}
+
+.app .page,
+.app .dashboard,
+.app .page-transition {
+  width: 100%;
+  min-width: 0;
+}
+
+.app .section-heading h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+.app .section-heading p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   RESPONSIVE DASHBOARD GRID
+======================================== */
+
+.app .stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.app .stat-card {
+  min-width: 0;
+}
+
+.app .stat-content {
+  min-width: 0;
+}
+
+.app .stat-content h2 {
+  font-size: clamp(25px, 2.3vw, 32px);
+
+  overflow-wrap: anywhere;
+}
+
+.app .stat-content p {
+  overflow-wrap: anywhere;
+}
+
+.app .analytics-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.app .analytics-card {
+  min-width: 0;
+}
+
+.app .analytics-card-header > div {
+  min-width: 0;
+}
+
+
+/* ========================================
+   LARGE DESKTOP SCREENS
+======================================== */
+
+@media (min-width: 1600px) {
+  .app .content-area {
+    padding: 36px;
+  }
+
+  .app .stats-grid {
+    gap: 28px;
+  }
+
+  .app .analytics-grid {
+    gap: 28px;
+  }
+}
+
+
+/* ========================================
+   LAPTOP SCREENS
+======================================== */
+
+@media (max-width: 1350px) {
+  .app .stats-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .app .analytics-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* ========================================
+   TABLET SCREENS
+======================================== */
+
+@media (max-width: 1024px) {
+  .app .content-area {
+    padding: 24px;
+  }
+
+  .app .section-heading {
+    margin-bottom: 22px;
+  }
+
+  .app .stats-grid,
+  .app .analytics-grid {
+    gap: 18px;
+  }
+}
+
+
+/* ========================================
+   MOBILE AND SMALL TABLETS
+======================================== */
+
+@media (max-width: 768px) {
+  .app .content-area {
+    padding: 20px;
+  }
+
+  .app .section-heading {
+    margin-bottom: 20px;
+  }
+
+  .app .stats-grid,
+  .app .analytics-grid {
+    gap: 16px;
+  }
+
+  .app .analytics-grid {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .app .analytics-card {
+    padding: 20px;
+  }
+
+  .app .analytics-card-header {
+    min-height: auto;
+  }
+}
+
+
+/* ========================================
+   MOBILE PHONES
+======================================== */
+
+@media (max-width: 600px) {
+  .app .content-area {
+    padding: 16px;
+  }
+
+  .app .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .app .section-heading p {
+    font-size: 13px;
+  }
+
+  .app .stats-grid {
+    gap: 12px;
+  }
+
+  .app .analytics-card {
+    padding: 16px;
+  }
+
+  .app .analytics-card-header {
+    gap: 10px;
+  }
+
+  .app .analytics-card-header h3 {
+    font-size: 15px;
+  }
+
+  .app .analytics-card-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE PHONES
+======================================== */
+
+@media (max-width: 480px) {
+  .app .stats-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .app .stat-card {
+    padding: 16px;
+    min-height: 96px;
+  }
+
+  .app .stat-content h2 {
+    font-size: 28px;
+  }
+
+  .app .stat-content p {
+    font-size: 13px;
+  }
+
+  .app .section-heading h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app .content-area {
+    padding: 12px;
+  }
+
+  .app .analytics-card {
+    padding: 14px;
+  }
+
+  .app .section-heading h2 {
+    font-size: 21px;
+  }
+
+  .app .header .header-title h1 {
+    font-size: 16px;
+  }
+
+  .app .header .header-title p {
+    font-size: 10px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE FORM AND TABLE CONTAINERS
+======================================== */
+
+.app .student-form,
+.app .form-card,
+.app .form-grid,
+.app .student-filters,
+.app .filter-grid,
+.app .student-table-container,
+.app .table-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app .form-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.app .filter-grid {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+.app .form-card-header > div,
+.app .students-toolbar-title > div {
+  min-width: 0;
+}
+
+.app .form-card-header h3,
+.app .form-card-header p,
+.app .students-toolbar-title h3,
+.app .students-toolbar-title p {
+  overflow-wrap: anywhere;
+}
+
+.app .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.app .student-table {
+  min-width: 1100px;
+}
+
+
+/* ========================================
+   RESPONSIVE MODAL CONTAINERS
+======================================== */
+
+.modal-dialog {
+  box-sizing: border-box;
+
+  max-height: 90dvh;
+}
+
+.modal-container {
+  min-width: 0;
+  max-height: inherit;
+}
+
+.modal-header {
+  flex-shrink: 0;
+}
+
+.modal-heading {
+  min-width: 0;
+}
+
+.modal-heading h2,
+.modal-heading p {
+  overflow-wrap: anywhere;
+}
+
+.modal-close-btn {
+  flex-shrink: 0;
+}
+
+.modal-body {
+  min-width: 0;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+
+/* ========================================
+   TABLET REFINEMENTS
+======================================== */
+
+@media (max-width: 1024px) {
+  .app .form-card {
+    padding: 24px;
+  }
+
+  .app .form-grid {
+    gap: 18px;
+  }
+
+  .app .student-filters {
+    padding: 20px;
+  }
+
+  .app .filter-grid {
+    gap: 14px;
+  }
+}
+
+
+/* ========================================
+   MOBILE AND SMALL TABLETS
+======================================== */
+
+@media (max-width: 768px) {
+  .app .form-card {
+    padding: 20px;
+  }
+
+  .app .student-form {
+    gap: 18px;
+  }
+
+  .app .form-card-header {
+    gap: 12px;
+
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+
+  .app .form-section-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+  }
+
+  .app .students-toolbar {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .modal-dialog {
+    width: calc(100% - 24px);
+    max-height: 94dvh;
+  }
+
+  .modal-header {
+    padding: 18px 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-body .form-actions {
+    bottom: -20px;
+  }
+}
+
+
+/* ========================================
+   MOBILE PHONE FORMS
+======================================== */
+
+@media (max-width: 600px) {
+  .app .form-grid,
+  .app .filter-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .app .form-card {
+    padding: 16px;
+  }
+
+  .app .form-card-header h3 {
+    font-size: 16px;
+  }
+
+  .app .form-card-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .app .form-group input,
+  .app .form-group select,
+  .app .form-group textarea,
+  .app .filter-group select {
+    min-width: 0;
+    max-width: 100%;
+
+    font-size: 16px;
+  }
+
+  .app .form-group textarea {
+    min-height: 110px;
+  }
+
+  .app .form-actions {
+    display: flex;
+    flex-direction: column-reverse;
+
+    gap: 10px;
+  }
+
+  .app .form-actions .btn-primary,
+  .app .form-actions .btn-secondary {
+    width: 100%;
+    min-height: 48px;
+  }
+
+
+  /* Student management toolbar */
+
+  .app .students-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app .students-toolbar > .btn-primary {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .app .students-toolbar-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  /* Search and filters */
+
+  .app .student-filters {
+    padding: 16px;
+  }
+
+  .app .filter-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .app .search-container {
+    min-height: 48px;
+  }
+
+  .app .search-container input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .app .filter-results {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 12px;
+  }
+
+
+  /* Student table */
+
+  .app .student-table th,
+  .app .student-table td {
+    padding: 14px;
+  }
+
+  .app .student-avatar {
+    width: 38px;
+    height: 38px;
+
+    font-size: 12px;
+  }
+
+  .app .table-footer {
+    padding: 14px 16px;
+
+    font-size: 12px;
+  }
+
+  .app .action-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+
+  /* Validation messages */
+
+  .app .validation-alert {
+    align-items: flex-start;
+
+    padding: 14px;
+    font-size: 13px;
+  }
+
+  .app .field-error {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE MODALS
+======================================== */
+
+@media (max-width: 480px) {
+  .modal-dialog {
+    width: calc(100% - 16px);
+    max-height: 96dvh;
+
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .modal-heading {
+    gap: 10px;
+  }
+
+  .modal-heading h2 {
+    font-size: 18px;
+  }
+
+  .modal-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .modal-header-icon {
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+  }
+
+  .modal-close-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-body {
+    padding: 14px;
+  }
+
+  .app .modal-body .form-card {
+    padding: 14px;
+  }
+
+  .app .modal-body .form-actions {
+    bottom: -14px;
+
+    padding-bottom: 14px;
+  }
+
+  .delete-confirmation {
+    gap: 16px;
+  }
+
+  .delete-modal-actions {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .delete-modal-actions button {
+    min-height: 48px;
+  }
+}
+
+
+/* ========================================
+   EXTRA SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 360px) {
+  .app .form-card,
+  .app .student-filters {
+    padding: 12px;
+  }
+
+  .app .form-card-header {
+    gap: 10px;
+  }
+
+  .app .form-section-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .app .form-card-header h3 {
+    font-size: 15px;
+  }
+
+  .app .students-toolbar-title {
+    gap: 10px;
+  }
+
+  .modal-header {
+    padding: 12px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .app .modal-body .form-actions {
+    bottom: -12px;
+  }
+}

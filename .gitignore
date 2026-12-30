@@ -1,0 +1,13 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.log
+# Credentials
+.env
+.env.*
+!.env.example
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
