@@ -2,7 +2,11 @@ const mysql = require("mysql2/promise");
 const path = require("node:path");
 require("dotenv").config({ path: path.resolve(__dirname, "../.env"), quiet: true });
 
+// Railway's private network is already encrypted, so fetching MySQL's RSA key over it is safe there.
+const onPrivateNetwork = (process.env.DB_HOST || "").endsWith(".railway.internal");
+
 const pool = mysql.createPool({
+    allowPublicKeyRetrieval: onPrivateNetwork,
     host: process.env.DB_HOST || "127.0.0.1",
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || "student_app",
